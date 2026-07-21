@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>王爱森 | 数据分析师 · 用数据讲述故事</title>
+  <meta name="description" content="王爱森的个人主页 — 数据分析师，用数据讲述故事">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-cream: #FFF8F0;
+      --color-peach: #FDEBD0;
+      --color-warm: #F5CBA7;
+      --color-terracotta: #D35400;
+      --color-brown: #6E4B3A;
+      --color-dark: #3B2F2F;
+      --color-sage: #A8C5A0;
+      --color-sky: #AED6F1;
+      --color-lavender: #D7BDE2;
+      --font-serif: 'Noto Serif SC', 'STSong', 'SimSun', serif;
+      --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-cream);
+      color: var(--color-dark);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ===== Navigation ===== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255, 248, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(110, 75, 58, 0.08);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .nav.scrolled {
+      box-shadow: 0 2px 20px rgba(110, 75, 58, 0.1);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-brown);
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--color-brown);
+      font-size: 0.9rem;
+      font-weight: 400;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-terracotta);
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-terracotta);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-brown);
+      margin: 5px 0;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(253, 235, 208, 0.8) 0%, transparent 70%);
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(168, 197, 160, 0.3) 0%, transparent 70%);
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(5deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      text-align: center;
+    }
+
+    .hero-greeting {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--color-terracotta);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards 0.2s;
+    }
+
+    .hero-name {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      color: var(--color-brown);
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards 0.4s;
+    }
+
+    .hero-tagline {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: var(--color-dark);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards 0.6s;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 2;
+      color: rgba(59, 47, 47, 0.75);
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards 0.8s;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 0.8rem 2.5rem;
+      background: var(--color-terracotta);
+      color: #fff;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards 1s;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(211, 84, 0, 0.3);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Section Common ===== */
+    section {
+      padding: 5rem 2rem;
+    }
+
+    .section-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--color-brown);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: rgba(59, 47, 47, 0.5);
+      margin-bottom: 3rem;
+      letter-spacing: 1px;
+    }
+
+    /* ===== About Section ===== */
+    .about {
+      background: linear-gradient(180deg, var(--color-cream) 0%, #FFF5EB 100%);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-text {
+      font-size: 1rem;
+      line-height: 2.2;
+      color: var(--color-dark);
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+    }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .highlight-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(110, 75, 58, 0.06);
+      border: 1px solid rgba(110, 75, 58, 0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(110, 75, 58, 0.1);
+    }
+
+    .highlight-icon {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .highlight-card:nth-child(1) .highlight-icon { background: rgba(168, 197, 160, 0.3); }
+    .highlight-card:nth-child(2) .highlight-icon { background: rgba(174, 214, 241, 0.3); }
+    .highlight-card:nth-child(3) .highlight-icon { background: rgba(215, 189, 226, 0.3); }
+
+    .highlight-card h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: var(--color-brown);
+    }
+
+    .highlight-card p {
+      font-size: 0.85rem;
+      color: rgba(59, 47, 47, 0.65);
+      line-height: 1.6;
+    }
+
+    /* ===== Timeline Section ===== */
+    .journey {
+      background: #fff;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 3rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--color-warm), var(--color-sage));
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.6s ease;
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.55rem;
+      top: 0.5rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--color-cream);
+      border: 3px solid var(--color-terracotta);
+    }
+
+    .timeline-year {
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-terracotta);
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--color-brown);
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.9rem;
+      color: rgba(59, 47, 47, 0.65);
+      line-height: 1.8;
+    }
+
+    /* ===== Skills Section ===== */
+    .skills {
+      background: linear-gradient(180deg, #FFF5EB 0%, var(--color-cream) 100%);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .skill-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(110, 75, 58, 0.05);
+      border: 1px solid rgba(110, 75, 58, 0.05);
+      transition: all 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(110, 75, 58, 0.1);
+    }
+
+    .skill-emoji {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+      color: var(--color-brown);
+    }
+
+    .skill-card p {
+      font-size: 0.88rem;
+      color: rgba(59, 47, 47, 0.6);
+      line-height: 1.7;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .skill-tag {
+      padding: 0.3rem 0.8rem;
+      background: var(--color-peach);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      color: var(--color-brown);
+    }
+
+    /* ===== Interests Section ===== */
+    .interests {
+      background: #fff;
+    }
+
+    .interests-flex {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .interest-item {
+      flex: 1;
+      min-width: 250px;
+      max-width: 350px;
+      background: var(--color-cream);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .interest-item:hover {
+      transform: scale(1.02);
+    }
+
+    .interest-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .interest-item:nth-child(1)::before { background: var(--color-sky); }
+    .interest-item:nth-child(2)::before { background: var(--color-sage); }
+    .interest-item:nth-child(3)::before { background: var(--color-lavender); }
+
+    .interest-emoji {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .interest-item h4 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      margin-bottom: 0.8rem;
+      color: var(--color-brown);
+    }
+
+    .interest-item p {
+      font-size: 0.9rem;
+      color: rgba(59, 47, 47, 0.65);
+      line-height: 1.8;
+    }
+
+    /* ===== Quote Section ===== */
+    .quote-section {
+      background: linear-gradient(135deg, var(--color-peach) 0%, rgba(168, 197, 160, 0.2) 100%);
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+
+    .quote-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      color: var(--color-brown);
+      max-width: 700px;
+      margin: 0 auto 1rem;
+      line-height: 2;
+      font-weight: 400;
+    }
+
+    .quote-author {
+      font-size: 0.9rem;
+      color: rgba(59, 47, 47, 0.5);
+    }
+
+    /* ===== Contact Section ===== */
+    .contact {
+      background: var(--color-cream);
+    }
+
+    .contact-content {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-desc {
+      font-size: 1rem;
+      color: rgba(59, 47, 47, 0.7);
+      margin-bottom: 2.5rem;
+      line-height: 2;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1rem 1.8rem;
+      background: #fff;
+      border-radius: 50px;
+      text-decoration: none;
+      color: var(--color-brown);
+      font-size: 0.9rem;
+      box-shadow: 0 4px 15px rgba(110, 75, 58, 0.06);
+      border: 1px solid rgba(110, 75, 58, 0.08);
+      transition: all 0.3s;
+    }
+
+    .contact-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(110, 75, 58, 0.12);
+      border-color: var(--color-terracotta);
+      color: var(--color-terracotta);
+    }
+
+    .contact-link svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      background: var(--color-dark);
+      color: rgba(255, 255, 255, 0.6);
+      text-align: center;
+      padding: 2.5rem 2rem;
+      font-size: 0.85rem;
+    }
+
+    .footer a {
+      color: var(--color-warm);
+      text-decoration: none;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: var(--color-cream);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        transition: right 0.4s ease;
+        box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .nav-links a {
+        font-size: 1.1rem;
+      }
+
+      .nav-toggle {
+        display: block;
+        z-index: 1001;
+      }
+
+      .nav-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+
+      .nav-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .nav-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 5rem 1.5rem 3rem;
+      }
+
+      section {
+        padding: 3.5rem 1.5rem;
+      }
+
+      .interests-flex {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .interest-item {
+        max-width: 100%;
+      }
+    }
+
+    /* ===== Scroll Animations ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">爱森</a>
+      <ul class="nav-links">
+        <li><a href="#about">关于我</a></li>
+        <li><a href="#journey">成长之路</a></li>
+        <li><a href="#skills">专业技能</a></li>
+        <li><a href="#interests">兴趣世界</a></li>
+        <li><a href="#contact">联系我</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="菜单">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-greeting">Hello, World</p>
+      <h1 class="hero-name">王爱森</h1>
+      <p class="hero-tagline">数据分析师 · 用数据讲述故事</p>
+      <p class="hero-desc">
+        从三晋大地出发，在数字与概率的世界中找到自己的坐标。<br>
+        相信数据背后总有温度，也相信好奇心是最好的老师。
+      </p>
+      <a href="#about" class="hero-cta">了解更多</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="section-inner">
+      <h2 class="section-title fade-in">关于我</h2>
+      <p class="section-subtitle fade-in">WHO I AM</p>
+      <div class="about-grid">
+        <div class="about-text fade-in">
+          <p>
+            我是王爱森，一个来自山西的姑娘。2001 年深秋出生，天蝎座的专注与执着大概是刻在骨子里的特质。
+          </p>
+          <p>
+            如今在满帮集团担任数据分析师，每天用数据发现物流行业中那些藏在数字里的故事。
+          </p>
+          <p>
+            我喜欢在纷繁复杂的数据中寻找规律，也享受把晦涩的分析结论转化为人人都能理解的洞察。对我来说，数据不只是数字——它是决策的依据，是洞见的桥梁，是让世界变得更高效的工具。
+          </p>
+        </div>
+        <div class="about-highlights fade-in">
+          <div class="highlight-card">
+            <div class="highlight-icon">📊</div>
+            <h4>数据驱动决策</h4>
+            <p>擅长将业务问题转化为数据问题，用统计方法和可视化让数据"说话"</p>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">🎓</div>
+            <h4>严谨方法论</h4>
+            <p>具备系统的研究方法论和统计建模能力，善于用科学方法解决问题</p>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">🚛</div>
+            <h4>物流行业洞察</h4>
+            <p>深耕货运物流数据分析，理解供需匹配、运力调度等核心业务场景</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journey -->
+  <section class="journey" id="journey">
+    <div class="section-inner">
+      <h2 class="section-title fade-in">成长之路</h2>
+      <p class="section-subtitle fade-in">MY JOURNEY</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-year">2026 — 至今</span>
+          <h4 class="timeline-title">满帮集团 · 数据分析师</h4>
+          <p class="timeline-desc">加入国内领先的数字货运平台，负责核心业务数据分析。通过用户行为分析、运力优化建模、AB 测试等手段，助力业务增长与运营效率提升。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="skills" id="skills">
+    <div class="section-inner">
+      <h2 class="section-title fade-in">专业技能</h2>
+      <p class="section-subtitle fade-in">WHAT I DO</p>
+      <div class="skills-grid">
+        <div class="skill-card fade-in">
+          <div class="skill-emoji">🔍</div>
+          <h4>数据分析与挖掘</h4>
+          <p>从海量数据中发现关键洞察，支持产品迭代与业务决策</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">Pandas</span>
+            <span class="skill-tag">Hive</span>
+          </div>
+        </div>
+        <div class="skill-card fade-in">
+          <div class="skill-emoji">📈</div>
+          <h4>统计建模</h4>
+          <p>运用统计学方法构建模型，从回归到机器学习解决实际业务问题</p>
+          <div class="skill-tags">
+            <span class="skill-tag">R</span>
+            <span class="skill-tag">Scikit-learn</span>
+            <span class="skill-tag">时间序列</span>
+            <span class="skill-tag">因果推断</span>
+          </div>
+        </div>
+        <div class="skill-card fade-in">
+          <div class="skill-emoji">🎨</div>
+          <h4>数据可视化</h4>
+          <p>将复杂数据转化为清晰、美观的图表与报告，让洞察一目了然</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Tableau</span>
+            <span class="skill-tag">ECharts</span>
+            <span class="skill-tag">Matplotlib</span>
+            <span class="skill-tag">PPT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interests -->
+  <section class="interests" id="interests">
+    <div class="section-inner">
+      <h2 class="section-title fade-in">兴趣世界</h2>
+      <p class="section-subtitle fade-in">BEYOND WORK</p>
+      <div class="interests-flex">
+        <div class="interest-item fade-in">
+          <div class="interest-emoji">🏊‍♀️</div>
+          <h4>游泳</h4>
+          <p>水中的世界自有节奏。每一次划水都是与自己的对话，从蛙泳到自由泳，慢慢体会"沉下去才能浮起来"的人生隐喻。</p>
+        </div>
+        <div class="interest-item fade-in">
+          <div class="interest-emoji">📚</div>
+          <h4>阅读</h4>
+          <p>小说是另一种数据——关于人性的、关于世界运转规律的。从严肃文学到悬疑推理，在别人的故事里理解自己的人生。</p>
+        </div>
+        <div class="interest-item fade-in">
+          <div class="interest-emoji">✍️</div>
+          <h4>记录与思考</h4>
+          <p>习惯用文字整理想法，偶尔写写读书笔记和生活随笔。相信"写下来"本身就是一种思考方式。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section class="quote-section">
+    <div class="section-inner">
+      <p class="quote-text fade-in">「数据是冰冷的，但发现数据背后的故事——那是温暖的。」</p>
+      <p class="quote-author fade-in">— 我的工作信条</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="section-inner">
+      <h2 class="section-title fade-in">联系我</h2>
+      <p class="section-subtitle fade-in">GET IN TOUCH</p>
+      <div class="contact-content fade-in">
+        <p class="contact-desc">
+          无论是工作合作、学术交流，还是想聊聊数据分析、推荐好书，都欢迎随时联系我。<br>
+          期待与你的每一次连接。
+        </p>
+        <div class="contact-links">
+          <a href="mailto:1084631367@qq.com" class="contact-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            1084631367@qq.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 王爱森 · 用数据讲述故事</p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.6;">Built with curiosity & passion</p>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+
+    // Close nav on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Nav scroll effect
+    const nav = document.querySelector('.nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // Scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in, .timeline-item').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Copy wechat
+    function copyWechat(e) {
+      e.preventDefault();
+      navigator.clipboard.writeText('1084631367').then(() => {
+        const link = e.currentTarget;
+        const originalText = link.innerHTML;
+        link.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="20 6 9 17 4 12"/></svg> 已复制微信号`;
+        setTimeout(() => {
+          link.innerHTML = originalText;
+        }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
